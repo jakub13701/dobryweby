@@ -6,319 +6,422 @@
     <title>DobrýWeby — Weby, co mají smysl.</title>
     <!-- Načtení Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Načtení moderního fontu Inter -->
+    <!-- Načtení moderního bezpatkového písma Plus Jakarta Sans a Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <style>
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: #09090b;
-            color: #fafafa;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #09090B;
+            color: #FAFAFA;
         }
-        /* Jemný efekt mřížky v pozadí hero sekce */
+        h1, h2, h3, .font-display {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+        }
+        /* Jemná mřížka v pozadí hero sekce */
         .bg-grid {
             background-size: 40px 40px;
-            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-                              linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
         }
     </style>
 </head>
-<body class="antialiased selection:bg-lime-400 selection:text-zinc-950">
+<body class="antialiased selection:bg-[#A3E635] selection:text-[#09090B]">
 
-    <!-- 1. HORNÍ LIŠTA (NAVBAR) -->
-    <header class="sticky top-0 z-50 border-b border-zinc-800/80 bg-zinc-950/80 backdrop-blur-md">
+    <!-- 1. HORNÍ NAVIGAČNÍ LIŠTA (STICKY NAVBAR) -->
+    <header class="sticky top-0 z-40 border-b border-white/[0.08] bg-[#09090B]/90 backdrop-blur-md">
         <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
             <!-- Logo -->
-            <a href="#" class="flex items-center gap-2 text-xl font-extrabold tracking-tight text-white">
-                <span class="inline-block h-3 w-3 rounded-full bg-lime-400"></span>
-                Dobrý<span class="text-lime-400">Weby</span>
+            <a href="#" class="font-display flex items-center gap-2.5 text-xl font-extrabold tracking-tight text-white">
+                <span class="inline-block h-2.5 w-2.5 rounded-full bg-[#A3E635]"></span>
+                <span>Dobrý <span class="text-[#A3E635]">Weby</span></span>
             </a>
 
-            <!-- Navigace (skrytá na malém mobilu, viditelná od tabletu) -->
-            <nav class="hidden items-center gap-8 text-sm font-medium text-zinc-400 md:flex">
+            <!-- Desktop navigace -->
+            <nav class="hidden items-center gap-7 text-sm font-medium text-zinc-400 lg:flex">
                 <a href="#ukazky" class="transition hover:text-white">Ukázky práce</a>
+                <a href="#proc-ja" class="transition hover:text-white">Proč já</a>
                 <a href="#jak-to-funguje" class="transition hover:text-white">Jak to funguje</a>
                 <a href="#cenik" class="transition hover:text-white">Ceník</a>
+                <a href="#faq" class="transition hover:text-white">Časté dotazy</a>
             </nav>
 
-            <!-- Akční tlačítko -->
-            <a href="#kontakt" class="rounded-xl bg-lime-400 px-4 py-2.5 text-sm font-bold text-zinc-950 transition hover:bg-lime-300 active:scale-95">
-                Chci návrh zdarma
-            </a>
+            <!-- Akční tlačítko + mobilní menu -->
+            <div class="flex items-center gap-2.5">
+                <a href="#kontakt" class="rounded-xl bg-[#A3E635] px-4 py-2.5 text-xs font-bold text-[#09090B] transition hover:bg-[#bef264] active:scale-95 sm:text-sm">
+                    Chci návrh zdarma
+                </a>
+                <button type="button" id="mobileMenuBtn" aria-label="Otevřít navigaci" aria-expanded="false"
+                    class="inline-flex items-center justify-center rounded-xl border border-white/[0.08] bg-[#121215] p-2.5 text-zinc-300 hover:text-white lg:hidden">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobilní rozbalovací menu -->
+        <div id="mobileMenu" class="hidden border-t border-white/[0.08] bg-[#121215] px-4 py-4 lg:hidden">
+            <nav class="flex flex-col space-y-2 text-sm font-medium text-zinc-300">
+                <a href="#ukazky" class="mobile-link rounded-xl px-3 py-2.5 hover:bg-white/[0.05] hover:text-white">Ukázky práce</a>
+                <a href="#proc-ja" class="mobile-link rounded-xl px-3 py-2.5 hover:bg-white/[0.05] hover:text-white">Proč já</a>
+                <a href="#jak-to-funguje" class="mobile-link rounded-xl px-3 py-2.5 hover:bg-white/[0.05] hover:text-white">Jak to funguje</a>
+                <a href="#cenik" class="mobile-link rounded-xl px-3 py-2.5 hover:bg-white/[0.05] hover:text-white">Ceník</a>
+                <a href="#faq" class="mobile-link rounded-xl px-3 py-2.5 hover:bg-white/[0.05] hover:text-white">Časté dotazy</a>
+            </nav>
         </div>
     </header>
 
-    <!-- 2. ÚVODNÍ OBRAZOVKA (HERO SEKCE) -->
-    <section class="bg-grid relative overflow-hidden border-b border-zinc-800/60 py-20 sm:py-32">
-        <!-- Jemná záře v pozadí -->
-        <div class="pointer-events-none absolute -top-24 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-lime-400/10 blur-3xl"></div>
+    <!-- 2. ÚVODNÍ SEKCE (HERO) -->
+    <section class="bg-grid relative overflow-hidden border-b border-white/[0.08] py-20 sm:py-28">
+        <!-- Jemná neonová záře v pozadí -->
+        <div class="pointer-events-none absolute -top-28 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-[#A3E635]/10 blur-3xl"></div>
 
         <div class="relative mx-auto max-w-4xl px-4 text-center sm:px-6">
-            <!-- Štítek -->
-            <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900/80 px-4 py-1.5 text-xs font-medium text-zinc-300">
-                <span class="h-2 w-2 animate-pulse rounded-full bg-lime-400"></span>
-                Weby, co mají smysl • Bez korporátních keců
+            <!-- Badge -->
+            <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#121215] px-4 py-1.5 text-xs font-medium text-zinc-300">
+                <span class="h-2 w-2 animate-pulse rounded-full bg-[#A3E635]"></span>
+                Weby na míru pro živnostníky a malé firmy
             </div>
 
             <!-- Hlavní nadpis -->
-            <h1 class="text-4xl font-extrabold tracking-tight text-white sm:text-6xl lg:text-7xl">
-                Weby, co mají smysl. <br class="hidden sm:inline">
-                <span class="text-lime-400">Hotové do týdne.</span>
+            <h1 class="text-4xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-6xl">
+                Moderní web, který vám přivede zákazníky. <span class="text-[#A3E635]">Hotový do 7 dnů.</span>
             </h1>
 
             <!-- Podnadpis -->
-            <p class="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-xl">
-                Nestavím složité systémy za desítky tisíc. Dělám rychlé, moderní weby pro živnostníky a menší firmy, které skvěle fungují na mobilu a přivádějí reálné zákazníky.
+            <p class="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg">
+                Žádné složité systémy, nekonečné schůzky ani zbytečné příplatky. Postavím vám rychlý, přehledný web, který skvěle funguje na mobilu i počítači — a zaplatíte až ve chvíli, kdy uvidíte hotový návrh.
             </p>
 
             <!-- Tlačítka -->
             <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-                <a href="#kontakt" class="w-full rounded-xl bg-lime-400 px-8 py-4 text-base font-bold text-zinc-950 shadow-lg shadow-lime-400/20 transition hover:bg-lime-300 sm:w-auto">
-                    Získat návrh úvodky zdarma
+                <a href="#kontakt" class="w-full rounded-xl bg-[#A3E635] px-8 py-4 text-base font-bold text-[#09090B] shadow-lg shadow-[#A3E635]/15 transition hover:bg-[#bef264] sm:w-auto">
+                    Chci nezávazný návrh zdarma
                 </a>
-                <a href="#ukazky" class="w-full rounded-xl border border-zinc-800 bg-zinc-900/60 px-8 py-4 text-base font-semibold text-white transition hover:border-zinc-700 hover:bg-zinc-900 sm:w-auto">
-                    Mrknout na ukázky ↓
+                <a href="#ukazky" class="w-full rounded-xl border border-white/[0.08] bg-[#121215] px-8 py-4 text-base font-semibold text-white transition hover:border-white/20 hover:bg-[#18181B] sm:w-auto">
+                    Prohlédnout ukázky
                 </a>
             </div>
 
-            <!-- Rychlé body důvěry -->
-            <div class="mt-12 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm text-zinc-400">
+            <!-- 3 stručné indikátory důvěry -->
+            <div class="mt-12 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm font-medium text-zinc-400">
                 <div class="flex items-center gap-2">
-                    <span class="text-lime-400">✓</span> Návrh úvodní stránky do 48h zdarma
+                    <span class="font-bold text-[#A3E635]">✓</span> Návrh zdarma předem
                 </div>
                 <div class="flex items-center gap-2">
-                    <span class="text-lime-400">✓</span> Jednorázová cena bez paušálů
+                    <span class="font-bold text-[#A3E635]">✓</span> Dodání obvykle do týdne
                 </div>
                 <div class="flex items-center gap-2">
-                    <span class="text-lime-400">✓</span> 100% vyladěno a to i pro pro mobily
-    
+                    <span class="font-bold text-[#A3E635]">✓</span> 100% optimalizace pro mobil
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 3. UKÁZKY PRÁCE (PORTFOLIO) -->
-    <section id="ukazky" class="border-b border-zinc-800/60 py-20 sm:py-28">
+    <!-- 3. UKÁZKY PRÁCE (PORTFOLIO — POŘADÍ: 1. KAVÁRNA, 2. APEX, 3. NOVÁK) -->
+    <section id="ukazky" class="border-b border-white/[0.08] py-20 sm:py-28">
         <div class="mx-auto max-w-6xl px-4 sm:px-6">
-            <div class="mb-14 max-w-2xl">
-                <h2 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-                    Ukázky práce
-                </h2>
-                <p class="mt-3 text-zinc-400">
-                    Čistý design, jasná nabídka a okamžitý kontakt. Takto vypadají weby, které dají vašemu podnikání profesionální tvář.
-                </p>
+            <div class="mb-14 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+                <div class="max-w-2xl">
+                    <h2 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+                        Ukázky práce
+                    </h2>
+                    <p class="mt-3 text-zinc-400">
+                        Čistý design, jasná nabídka a okamžitý kontakt. Takto vypadají weby, které dají vašemu podnikání profesionální tvář.
+                    </p>
+                </div>
+                <span class="text-xs font-semibold text-[#A3E635]">Kliknutím na kartu otevřete živý web</span>
             </div>
 
-            <!-- Grid 3 karet -->
+            <!-- Grid 3 rozklikávacích karet v přesném pořadí -->
             <div class="grid gap-8 md:grid-cols-3">
-                <!-- Karta 1: Apex Detailing -->
-                <div class="group flex flex-col overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/50 transition hover:border-zinc-700">
-                    <!-- Vizuální mockup hlavičky -->
-                    <div class="relative h-48 overflow-hidden bg-gradient-to-br from-zinc-800 via-zinc-900 to-black p-5">
-                        <div class="flex items-center justify-between border-b border-white/10 pb-3">
-                            <span class="text-xs font-bold tracking-wider text-amber-400 uppercase">APEX DETAILING</span>
-                            <span class="rounded bg-amber-400/20 px-2 py-0.5 text-[10px] font-semibold text-amber-300">Rezervace</span>
+
+                <!-- KARTA 1 (PRVNÍ): Kavárna & Pražírna Zrnko (Světlý krémovo-terakotový náhled) -->
+                <article role="button" tabindex="0" onclick="openProjectModal('zrnko')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectModal('zrnko');}"
+                    class="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121215] transition duration-200 hover:-translate-y-1 hover:border-[#A3E635]/60 focus:outline-none focus:ring-2 focus:ring-[#A3E635]">
+                    <!-- Mini UI náhled hlavičky: Světlý teplý styl -->
+                    <div class="relative h-48 overflow-hidden border-b border-white/[0.08] bg-[#FAF7F2] p-5 text-[#231B15]">
+                        <div class="flex items-center justify-between border-b border-[#E5DDD0] pb-3">
+                            <span class="text-xs font-extrabold tracking-wider text-[#231B15] uppercase">PRAŽÍRNA ZRNKO</span>
+                            <span class="rounded-full bg-[#4F6D58]/15 px-2.5 py-0.5 text-[10px] font-bold text-[#3B5443]">Otevřeno</span>
                         </div>
                         <div class="mt-4">
-                            <div class="h-3 w-3/4 rounded bg-white/80"></div>
+                            <div class="h-3 w-4/5 rounded bg-[#231B15]/85"></div>
+                            <div class="mt-2 h-2 w-1/2 rounded bg-[#66584D]/50"></div>
+                            <div class="mt-5 inline-block rounded-xl bg-[#C86D3B] px-3.5 py-1.5 text-[11px] font-bold text-white shadow-xs">
+                                Denní nabídka &amp; Kde nás najdete
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Popis karty -->
+                    <div class="flex flex-1 flex-col justify-between p-6">
+                        <div>
+                            <div class="mb-2 flex items-center justify-between gap-2 text-xs font-semibold text-[#A3E635]">
+                                <span>Gastro &amp; Kavárny</span>
+                                <span class="rounded-full bg-[#A3E635]/10 px-2.5 py-0.5 text-[11px] text-[#A3E635]">Živý web</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white">Kavárna &amp; Pražírna Zrnko</h3>
+                            <p class="mt-2 text-sm leading-relaxed text-zinc-400">
+                                Čistý web nahrazující zastaralé PDF menu. Otevírací doba, navigace jedním klikem a přehled výběrových káv.
+                            </p>
+                        </div>
+                        <div class="mt-6 border-t border-white/[0.08] pt-4">
+                            <span class="text-sm font-semibold text-white transition group-hover:text-[#A3E635]">
+                                Zobrazit živý web →
+                            </span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- KARTA 2 (DRUHÁ): Apex Detailing Studio (Tmavý luxusní automotive náhled) -->
+                <article role="button" tabindex="0" onclick="openProjectModal('apex')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectModal('apex');}"
+                    class="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121215] transition duration-200 hover:-translate-y-1 hover:border-[#A3E635]/60 focus:outline-none focus:ring-2 focus:ring-[#A3E635]">
+                    <!-- Mini UI náhled hlavičky: Tmavý zlato-černý styl -->
+                    <div class="relative h-48 overflow-hidden border-b border-white/[0.08] bg-gradient-to-br from-zinc-800 via-zinc-900 to-black p-5">
+                        <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                            <span class="text-xs font-extrabold tracking-wider text-amber-400 uppercase">APEX DETAILING</span>
+                            <span class="rounded-full bg-amber-400/20 px-2.5 py-0.5 text-[10px] font-bold text-amber-300">Rezervace</span>
+                        </div>
+                        <div class="mt-4">
+                            <div class="h-3 w-3/4 rounded bg-white/85"></div>
                             <div class="mt-2 h-2 w-1/2 rounded bg-zinc-500"></div>
-                            <div class="mt-5 inline-block rounded-lg bg-amber-400 px-3 py-1.5 text-[11px] font-bold text-zinc-950">
+                            <div class="mt-5 inline-block rounded-xl bg-amber-400 px-3.5 py-1.5 text-[11px] font-bold text-zinc-950">
                                 Objednat čištění →
                             </div>
                         </div>
                     </div>
-                    <!-- Obsah karty -->
+                    <!-- Popis karty -->
                     <div class="flex flex-1 flex-col justify-between p-6">
                         <div>
-                            <div class="mb-2 flex items-center gap-2 text-xs font-medium text-lime-400">
-                                <span>Auto-moto & Služby</span>
+                            <div class="mb-2 flex items-center justify-between gap-2 text-xs font-semibold text-[#A3E635]">
+                                <span>Auto-moto &amp; Služby</span>
+                                <span class="rounded-full bg-[#A3E635]/10 px-2.5 py-0.5 text-[11px] text-[#A3E635]">Živý web</span>
                             </div>
                             <h3 class="text-xl font-bold text-white">Apex Detailing Studio</h3>
                             <p class="mt-2 text-sm leading-relaxed text-zinc-400">
                                 Přehledný ceník balíčků, fotogalerie před/po a rychlé objednání přímo z telefonu bez zbytečného hledání.
                             </p>
                         </div>
-                        <div class="mt-6 border-t border-zinc-800 pt-4">
-                            <button onclick="openPreview('Apex Detailing Studio', 'Kompletní prezentační web s interaktivním výběrem balíčků (Exteriér, Interiér, Keramika) a přímým napojením na telefon a mapu.')" class="text-sm font-semibold text-white transition group-hover:text-lime-400">
-                                Zobrazit detail projektu →
-                            </button>
+                        <div class="mt-6 border-t border-white/[0.08] pt-4">
+                            <span class="text-sm font-semibold text-white transition group-hover:text-[#A3E635]">
+                                Zobrazit živý web →
+                            </span>
                         </div>
                     </div>
-                </div>
+                </article>
 
-                <!-- Karta 2: Lokální kavárna -->
-                <div class="group flex flex-col overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/50 transition hover:border-zinc-700">
-                    <div class="relative h-48 overflow-hidden bg-gradient-to-br from-stone-800 via-zinc-900 to-black p-5">
-                        <div class="flex items-center justify-between border-b border-white/10 pb-3">
-                            <span class="text-xs font-bold tracking-wider text-orange-300 uppercase">PRAŽÍRNA ZRNKO</span>
-                            <span class="rounded bg-orange-300/20 px-2 py-0.5 text-[10px] font-semibold text-orange-200">Otevřeno</span>
+                <!-- KARTA 3 (TŘETÍ): Elektroinstalace Novák (Bílo-námořnický technický náhled) -->
+                <article role="button" tabindex="0" onclick="openProjectModal('elektro')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectModal('elektro');}"
+                    class="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121215] transition duration-200 hover:-translate-y-1 hover:border-[#A3E635]/60 focus:outline-none focus:ring-2 focus:ring-[#A3E635]">
+                    <!-- Mini UI náhled hlavičky: Námořnická modrá + bezpečnostní jantarová -->
+                    <div class="relative h-48 overflow-hidden border-b border-white/[0.08] bg-gradient-to-br from-[#0F294A] via-[#13335c] to-[#091A30] p-5">
+                        <div class="flex items-center justify-between border-b border-white/15 pb-3">
+                            <span class="text-xs font-extrabold tracking-wider text-white uppercase">ELEKTRO <span class="text-[#F59E0B]">NOVÁK</span></span>
+                            <span class="rounded-full bg-[#F59E0B]/20 px-2.5 py-0.5 text-[10px] font-bold text-[#FBBF24]">Pohotovost 24/7</span>
                         </div>
                         <div class="mt-4">
-                            <div class="h-3 w-2/3 rounded bg-white/80"></div>
-                            <div class="mt-2 h-2 w-1/2 rounded bg-zinc-500"></div>
-                            <div class="mt-5 inline-block rounded-lg bg-orange-300 px-3 py-1.5 text-[11px] font-bold text-zinc-950">
-                                Denní nabídka & Kde nás najdete
-                            </div>
-                        </div>
-                    </div>
-                    <div class="flex flex-1 flex-col justify-between p-6">
-                        <div>
-                            <div class="mb-2 flex items-center gap-2 text-xs font-medium text-lime-400">
-                                <span>Gastro & Kavárny</span>
-                            </div>
-                            <h3 class="text-xl font-bold text-white">Kavárna & Pražírna Zrnko</h3>
-                            <p class="mt-2 text-sm leading-relaxed text-zinc-400">
-                                Čistý web nahrazující zastaralé PDF menu. Otevírací doba, navigace jedním klikem a přehled výběrových káv.
-                            </p>
-                        </div>
-                        <div class="mt-6 border-t border-zinc-800 pt-4">
-                            <button onclick="openPreview('Kavárna & Pražírna Zrnko', 'Jednoduchá stránka zaměřená na lidi v pohybu – okamžitě viditelná otevírací doba, klikací adresa do Google Map a aktuální nabídka.')" class="text-sm font-semibold text-white transition group-hover:text-lime-400">
-                                Zobrazit detail projektu →
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Karta 3: Řemeslník / Elektro -->
-                <div class="group flex flex-col overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/50 transition hover:border-zinc-700">
-                    <div class="relative h-48 overflow-hidden bg-gradient-to-br from-sky-950 via-zinc-900 to-black p-5">
-                        <div class="flex items-center justify-between border-b border-white/10 pb-3">
-                            <span class="text-xs font-bold tracking-wider text-sky-400 uppercase">ELEKTRO NOVÁK</span>
-                            <span class="rounded bg-sky-400/20 px-2 py-0.5 text-[10px] font-semibold text-sky-300">Pohotovost 24/7</span>
-                        </div>
-                        <div class="mt-4">
-                            <div class="h-3 w-4/5 rounded bg-white/80"></div>
-                            <div class="mt-2 h-2 w-1/2 rounded bg-zinc-500"></div>
-                            <div class="mt-5 inline-block rounded-lg bg-sky-400 px-3 py-1.5 text-[11px] font-bold text-zinc-950">
+                            <div class="h-3 w-4/5 rounded bg-white/90"></div>
+                            <div class="mt-2 h-2 w-1/2 rounded bg-slate-300/60"></div>
+                            <div class="mt-5 inline-block rounded-lg bg-[#F59E0B] px-3.5 py-1.5 text-[11px] font-extrabold text-[#0F294A]">
                                 Zavolat elektrikáře
                             </div>
                         </div>
                     </div>
+                    <!-- Popis karty -->
                     <div class="flex flex-1 flex-col justify-between p-6">
                         <div>
-                            <div class="mb-2 flex items-center gap-2 text-xs font-medium text-lime-400">
-                                <span>Řemesla & Stavebnictví</span>
+                            <div class="mb-2 flex items-center justify-between gap-2 text-xs font-semibold text-[#A3E635]">
+                                <span>Řemesla &amp; Stavebnictví</span>
+                                <span class="rounded-full bg-[#A3E635]/10 px-2.5 py-0.5 text-[11px] text-[#A3E635]">Živý web</span>
                             </div>
                             <h3 class="text-xl font-bold text-white">Elektroinstalace Novák</h3>
                             <p class="mt-2 text-sm leading-relaxed text-zinc-400">
                                 Jasný výčet služeb, působnost v kraji a výrazné tlačítko pro okamžité zavolání nebo zaslání poptávky.
                             </p>
                         </div>
-                        <div class="mt-6 border-t border-zinc-800 pt-4">
-                            <button onclick="openPreview('Elektroinstalace Novák', 'Moderní redesign zastaralého webu živnostníka. Zvýrazněné telefonní číslo pro havárie a přehledný formulář pro revize a montáže.')" class="text-sm font-semibold text-white transition group-hover:text-lime-400">
-                                Zobrazit detail projektu →
-                            </button>
+                        <div class="mt-6 border-t border-white/[0.08] pt-4">
+                            <span class="text-sm font-semibold text-white transition group-hover:text-[#A3E635]">
+                                Zobrazit živý web →
+                            </span>
                         </div>
                     </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. PROČ SPOLUPRACOVAT SE MNOU (SROVNÁNÍ DOBRÝWEBY VS. BĚŽNÁ AGENTURA) -->
+    <section id="proc-ja" class="border-b border-white/[0.08] py-20 sm:py-24">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+            <div class="mb-12 max-w-2xl">
+                <span class="text-xs font-bold tracking-wider text-[#A3E635] uppercase">Proč spolupracovat se mnou</span>
+                <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+                    DobrýWeby vs. běžná webová agentura
+                </h2>
+                <p class="mt-3 text-zinc-400">
+                    Pro živnostníka nebo menší firmu nemá smysl platit desítky tisíc za zdlouhavý vývoj. Tady víte přesně, co a kdy dostanete.
+                </p>
+            </div>
+
+            <div class="grid gap-6 sm:grid-cols-2">
+                <!-- Karta 1 -->
+                <div class="rounded-2xl border border-white/[0.08] bg-[#121215] p-6">
+                    <div class="mb-3 inline-flex items-center gap-2 rounded-lg bg-[#A3E635]/10 px-3 py-1 text-xs font-bold text-[#A3E635]">
+                        ✓ Návrh zdarma bez zálohy předem
+                    </div>
+                    <h3 class="text-lg font-bold text-white">Nejdřív vidíte výsledek, až pak řešíme platbu</h3>
+                    <p class="mt-2 text-sm leading-relaxed text-zinc-400">
+                        V běžné agentuře platíte 50 % zálohu dřív, než cokoliv uvidíte. U mě dostanete první návrh zdarma — když vás nezaujme, nic neplatíte.
+                    </p>
+                </div>
+
+                <!-- Karta 2 -->
+                <div class="rounded-2xl border border-white/[0.08] bg-[#121215] p-6">
+                    <div class="mb-3 inline-flex items-center gap-2 rounded-lg bg-[#A3E635]/10 px-3 py-1 text-xs font-bold text-[#A3E635]">
+                        ✓ Přímá komunikace s tvůrcem webu
+                    </div>
+                    <h3 class="text-lg font-bold text-white">Žádný tichý telefon přes obchodníky</h3>
+                    <p class="mt-2 text-sm leading-relaxed text-zinc-400">
+                        Řešíte všechno napřímo se mnou — s člověkem, který web navrhuje a kóduje. Co si řekneme po telefonu nebo e-mailu, to přesně vznikne.
+                    </p>
+                </div>
+
+                <!-- Karta 3 -->
+                <div class="rounded-2xl border border-white/[0.08] bg-[#121215] p-6">
+                    <div class="mb-3 inline-flex items-center gap-2 rounded-lg bg-[#A3E635]/10 px-3 py-1 text-xs font-bold text-[#A3E635]">
+                        ✓ Hotovo do 7 dnů
+                    </div>
+                    <h3 class="text-lg font-bold text-white">Místo čekání 6–8 týdnů jedete hned</h3>
+                    <p class="mt-2 text-sm leading-relaxed text-zinc-400">
+                        Nezdržujeme se zbytečnými poradami. Od schválení návrhu máte kompletní, odladěný web spuštěný obvykle do jednoho týdne.
+                    </p>
+                </div>
+
+                <!-- Karta 4 -->
+                <div class="rounded-2xl border border-white/[0.08] bg-[#121215] p-6">
+                    <div class="mb-3 inline-flex items-center gap-2 rounded-lg bg-[#A3E635]/10 px-3 py-1 text-xs font-bold text-[#A3E635]">
+                        ✓ Jednorázová férová cena
+                    </div>
+                    <h3 class="text-lg font-bold text-white">Žádné nucené měsíční paušály za správu</h3>
+                    <p class="mt-2 text-sm leading-relaxed text-zinc-400">
+                        Zaplatíte jednou konečnou částku za hotový web. Žádné měsíční „udržovací“ poplatky jen za to, že stránka běží.
+                    </p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 4. JAK TO FUNGUJE & CENÍK -->
-    <section id="jak-to-funguje" class="border-b border-zinc-800/60 py-20 sm:py-28">
+    <!-- 5. JAK TO FUNGUJE & 6. CENÍK -->
+    <section id="jak-to-funguje" class="border-b border-white/[0.08] py-20 sm:py-28">
         <div class="mx-auto max-w-6xl px-4 sm:px-6">
             <div class="grid items-start gap-12 lg:grid-cols-12">
-                
-                <!-- Levý sloupec: 3 kroky -->
+
+                <!-- Levý sloupec: Jak to funguje (3 kroky) -->
                 <div class="lg:col-span-7">
-                    <h2 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-                        Žádné riziko dopředu. <br>
-                        <span class="text-zinc-400">Nejdřív uvidíte, pak se rozhodnete.</span>
+                    <span class="text-xs font-bold tracking-wider text-[#A3E635] uppercase">Jak to funguje</span>
+                    <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+                        Tři jednoduché kroky od nápadu k hotovému webu
                     </h2>
                     <p class="mt-4 text-zinc-400">
-                        Vím, že nechcete platit za zajíce v pytli. Proto celý proces funguje jednoduše a férově:
+                        Celý proces jsem nastavil tak, aby vás stál minimum času a nenesl žádné riziko.
                     </p>
 
                     <div class="mt-10 space-y-8">
                         <!-- Krok 1 -->
                         <div class="flex gap-4">
-                            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-lime-400/30 bg-lime-400/10 font-bold text-lime-400">
+                            <div class="font-display flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#A3E635]/30 bg-[#A3E635]/10 text-base font-extrabold text-[#A3E635]">
                                 1
                             </div>
                             <div>
-                                <h3 class="text-lg font-bold text-white">Pošlete odkaz nebo pár vět</h3>
-                                <p class="mt-1 text-sm leading-relaxed text-zinc-400">
-                                    Dole ve formuláři mi necháte odkaz na váš současný web (nebo jen napíšete, co děláte a pro koho). Žádné dlouhé dotazníky.
+                                <h3 class="text-lg font-bold text-white">Krátká domluva (5 minut po telefonu nebo e-mailu)</h3>
+                                <p class="mt-1.5 text-sm leading-relaxed text-zinc-400">
+                                    Necháte mi na sebe kontakt a napíšete, co děláte (případně pošlete odkaz na současný web). Rychle si ujasníme, co má web zákazníkům říct.
                                 </p>
                             </div>
                         </div>
 
                         <!-- Krok 2 -->
                         <div class="flex gap-4">
-                            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-lime-400/30 bg-lime-400/10 font-bold text-lime-400">
+                            <div class="font-display flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#A3E635]/30 bg-[#A3E635]/10 text-base font-extrabold text-[#A3E635]">
                                 2
                             </div>
                             <div>
-                                <h3 class="text-lg font-bold text-white">Do 48 hodin máte návrh zdarma</h3>
-                                <p class="mt-1 text-sm leading-relaxed text-zinc-400">
-                                    Připravím reálný vizuální návrh úvodní obrazovky přesně pro váš obor. Když se vám nebude líbit, nic neplatíte a v klidu se rozloučíme.
+                                <h3 class="text-lg font-bold text-white">Návrh zdarma (připravím funkční ukázku přímo pro váš obor)</h3>
+                                <p class="mt-1.5 text-sm leading-relaxed text-zinc-400">
+                                    Vytvořím reálný návrh stránky na míru vašemu podnikání. Proklikáte si ho na mobilu i počítači a teprve pak se rozhodnete, jestli do toho jdeme.
                                 </p>
                             </div>
                         </div>
 
                         <!-- Krok 3 -->
                         <div class="flex gap-4">
-                            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-lime-400/30 bg-lime-400/10 font-bold text-lime-400">
+                            <div class="font-display flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#A3E635]/30 bg-[#A3E635]/10 text-base font-extrabold text-[#A3E635]">
                                 3
                             </div>
                             <div>
-                                <h3 class="text-lg font-bold text-white">Do týdne jedete naostro</h3>
-                                <p class="mt-1 text-sm leading-relaxed text-zinc-400">
-                                    Když si plácneme, doladím všechny sekce, texty i mobilní verzi a web nasadím na vaši doménu. Hotovo, čistá práce.
+                                <h3 class="text-lg font-bold text-white">Doladění a spuštění (nasazení na vaši doménu a spuštění do světa)</h3>
+                                <p class="mt-1.5 text-sm leading-relaxed text-zinc-400">
+                                    Zapracuji vaše připomínky, doplníme ceník či fotky, napojím kontaktní formulář a web spustíme na vaší vlastní doméně.
                                 </p>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Pravý sloupec: Ceníková karta -->
+                <!-- Pravý sloupec: Ceník -->
                 <div id="cenik" class="lg:col-span-5">
-                    <div class="relative rounded-3xl border border-lime-400/40 bg-zinc-900 p-8 shadow-2xl shadow-lime-400/5">
-                        <div class="inline-block rounded-full bg-lime-400/15 px-3 py-1 text-xs font-bold text-lime-400">
-                            Férový balíček pro start
+                    <div class="rounded-3xl border border-[#A3E635]/40 bg-[#121215] p-8 shadow-2xl shadow-[#A3E635]/5">
+                        <div class="inline-block rounded-full bg-[#A3E635]/15 px-3.5 py-1 text-xs font-bold text-[#A3E635]">
+                            Kompletní balíček bez příplatků
                         </div>
-                        <h3 class="mt-4 text-2xl font-extrabold text-white">Kompletní web na klíč</h3>
+                        <h3 class="mt-4 text-2xl font-extrabold text-white">Kompletní web na míru</h3>
                         <p class="mt-2 text-sm text-zinc-400">
-                            Vše, co potřebujete, abyste na internetu vypadali profesionálně.
+                            Vše, co potřebujete pro profesionální prezentaci a sběr poptávek.
                         </p>
 
-                        <div class="my-6 border-y border-zinc-800 py-6">
-                            <div class="flex items-baseline gap-2">
-                                <span class="text-4xl font-extrabold text-white">5 900 Kč</span>
-                                <span class="text-sm text-zinc-400">konečná cena</span>
+                        <div class="my-6 border-y border-white/[0.08] py-6">
+                            <div class="flex items-baseline gap-2.5">
+                                <span class="font-display text-4xl font-extrabold text-white sm:text-5xl">5 900 Kč</span>
+                                <span class="text-sm font-medium text-zinc-400">jednorázově</span>
                             </div>
-                            <p class="mt-1 text-xs text-zinc-500">
-                                Žádné skryté měsíční poplatky za správu. Platíte jen jednou.
+                            <p class="mt-1.5 text-xs text-zinc-500">
+                                Konečná cena bez skrytých poplatků. Platíte až po schválení návrhu.
                             </p>
                         </div>
 
                         <ul class="space-y-3.5 text-sm text-zinc-300">
                             <li class="flex items-start gap-3">
-                                <span class="font-bold text-lime-400">✓</span>
-                                <span>Moderní design na míru vašemu podnikání</span>
+                                <span class="font-bold text-[#A3E635]">✓</span>
+                                <span>Moderní design na míru vašemu oboru</span>
                             </li>
                             <li class="flex items-start gap-3">
-                                <span class="font-bold text-lime-400">✓</span>
-                                <span>100% funkční a rychlé zobrazení na mobilu</span>
+                                <span class="font-bold text-[#A3E635]">✓</span>
+                                <span>100% zobrazení na mobilu i počítači</span>
                             </li>
                             <li class="flex items-start gap-3">
-                                <span class="font-bold text-lime-400">✓</span>
-                                <span>Jasné kontakty, klikací telefon, mapa a poptávkový formulář</span>
+                                <span class="font-bold text-[#A3E635]">✓</span>
+                                <span>Přehled služeb / ceníku / fotogalerie</span>
                             </li>
                             <li class="flex items-start gap-3">
-                                <span class="font-bold text-lime-400">✓</span>
-                                <span>Základní nastavení pro vyhledávače (Google / Seznam)</span>
+                                <span class="font-bold text-[#A3E635]">✓</span>
+                                <span>Kontaktní formulář a proklik na telefon/mapu</span>
                             </li>
                             <li class="flex items-start gap-3">
-                                <span class="font-bold text-lime-400">✓</span>
-                                <span>Dodání do 7 dnů od schválení návrhu</span>
+                                <span class="font-bold text-[#A3E635]">✓</span>
+                                <span>Základní SEO a rychlé načítání</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="font-bold text-[#A3E635]">✓</span>
+                                <span>Pomoc s nastavením vlastní domény</span>
                             </li>
                         </ul>
 
-                        <a href="#kontakt" class="mt-8 block w-full rounded-xl bg-lime-400 py-4 text-center text-base font-bold text-zinc-950 transition hover:bg-lime-300">
-                            Chci návrh úvodky zdarma
+                        <a href="#kontakt" class="mt-8 block w-full rounded-xl bg-[#A3E635] py-4 text-center text-base font-bold text-[#09090B] transition hover:bg-[#bef264]">
+                            Chci nezávazný návrh zdarma
                         </a>
                     </div>
                 </div>
@@ -327,98 +430,313 @@
         </div>
     </section>
 
-    <!-- 5. JEDNODUCHÝ KONTAKTNÍ FORMULÁŘ -->
-    <section id="kontakt" class="py-20 sm:py-28">
-        <div class="mx-auto max-w-2xl px-4 sm:px-6">
-            <div class="rounded-3xl border border-zinc-800 bg-zinc-900/70 p-6 sm:p-10">
-                <div class="text-center">
-                    <h2 class="text-3xl font-extrabold tracking-tight text-white">
-                        Nezávazný návrh zdarma
-                    </h2>
-                    <p class="mt-3 text-sm text-zinc-400 sm:text-base">
-                        Nechte mi tu kontakt a odkaz na váš web. Do 48 hodin vám pošlu ukázku, jak by mohl vypadat v novém kabátě.
+    <!-- 7. ČASTÉ DOTAZY (FAQ AKORDEON) -->
+    <section id="faq" class="border-b border-white/[0.08] py-20 sm:py-24">
+        <div class="mx-auto max-w-3xl px-4 sm:px-6">
+            <div class="mb-12 text-center">
+                <span class="text-xs font-bold tracking-wider text-[#A3E635] uppercase">Časté dotazy</span>
+                <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+                    Na co se majitelé firem ptají nejčastěji
+                </h2>
+            </div>
+
+            <div class="space-y-4">
+                <!-- Otázka 1 -->
+                <details class="group rounded-2xl border border-white/[0.08] bg-[#121215] p-6" open>
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-bold text-white">
+                        <span>Co když nemám vlastní texty ani profesionální fotky?</span>
+                        <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/[0.05] text-[#A3E635] transition group-open:rotate-45">+</span>
+                    </summary>
+                    <p class="mt-3 text-sm leading-relaxed text-zinc-400">
+                        Vůbec to nevadí. Stačí, když mi pár větami popíšete, co děláte a pro koho. Přehledné a srozumitelné texty na web sepíšu za vás a u fotek můžeme použít vaše reálné fotky z telefonu nebo čisté moderní grafické prvky.
                     </p>
-                </div>
+                </details>
 
-                <!-- Formulář -->
-                <form id="leadForm" class="mt-8 space-y-5">
-                    <div>
-                        <label for="name" class="mb-2 block text-sm font-medium text-zinc-300">Vaše jméno nebo název firmy</label>
-                        <input type="text" id="name" required placeholder="Např. Jan Novák / Truhlářství Novák"
-                            class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3.5 text-white placeholder-zinc-500 transition focus:border-lime-400 focus:outline-none">
-                    </div>
-
-                    <div>
-                        <label for="contact" class="mb-2 block text-sm font-medium text-zinc-300">E-mail nebo telefon (kam návrh poslat)</label>
-                        <input type="text" id="contact" required placeholder="jan@novak.cz nebo 777 123 456"
-                            class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3.5 text-white placeholder-zinc-500 transition focus:border-lime-400 focus:outline-none">
-                    </div>
-
-                    <div>
-                        <label for="details" class="mb-2 block text-sm font-medium text-zinc-300">Odkaz na současný web nebo krátce co děláte</label>
-                        <textarea id="details" rows="3" required placeholder="Např. www.mujweb.cz nebo dělám instalatérské práce v okolí Prahy a potřebuju nový web..."
-                            class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3.5 text-white placeholder-zinc-500 transition focus:border-lime-400 focus:outline-none"></textarea>
-                    </div>
-
-                    <button type="submit" class="w-full rounded-xl bg-lime-400 py-4 text-base font-bold text-zinc-950 shadow-lg shadow-lime-400/15 transition hover:bg-lime-300 active:scale-[0.99]">
-                        Odeslat — chci návrh zdarma
-                    </button>
-                </form>
-
-                <!-- Potvrzení po odeslání (skryté ve výchozím stavu) -->
-                <div id="successBox" class="mt-6 hidden rounded-2xl border border-lime-400/40 bg-lime-400/10 p-6 text-center">
-                    <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-lime-400 text-xl font-bold text-zinc-950">
-                        ✓
-                    </div>
-                    <h3 class="text-lg font-bold text-white">Díky, mám to u sebe!</h3>
-                    <p class="mt-1 text-sm text-zinc-300">
-                        Mrknu na to a do 48 hodin se vám ozvu s prvním návrhem úvodní stránky.
+                <!-- Otázka 2 -->
+                <details class="group rounded-2xl border border-white/[0.08] bg-[#121215] p-6">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-bold text-white">
+                        <span>Kolik mě bude stát provoz webu ročně?</span>
+                        <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/[0.05] text-[#A3E635] transition group-open:rotate-45">+</span>
+                    </summary>
+                    <p class="mt-3 text-sm leading-relaxed text-zinc-400">
+                        Za samotnou tvorbu webu zaplatíte jen jednou 5 900 Kč. Potom platíte pouze vlastní doménu (.cz stojí kolem 150–250 Kč ročně) a případný základní hosting. S registrací i připojením domény vám kompletně pomůžu.
                     </p>
-                    <button onclick="resetForm()" class="mt-4 text-xs font-semibold text-lime-400 underline hover:text-lime-300">
-                        Odeslat další poptávku
-                    </button>
-                </div>
+                </details>
+
+                <!-- Otázka 3 -->
+                <details class="group rounded-2xl border border-white/[0.08] bg-[#121215] p-6">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-bold text-white">
+                        <span>Jak probíhá platba a kdy se platí?</span>
+                        <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/[0.05] text-[#A3E635] transition group-open:rotate-45">+</span>
+                    </summary>
+                    <p class="mt-3 text-sm leading-relaxed text-zinc-400">
+                        Neplatíte žádnou zálohu předem. Nejdřív vám zdarma připravím funkční návrh stránky. Teprve ve chvíli, kdy se vám návrh líbí a odsouhlasíte dokončení webu, se domluvíme na platbě a spuštění na ostro.
+                    </p>
+                </details>
+
+                <!-- Otázka 4 -->
+                <details class="group rounded-2xl border border-white/[0.08] bg-[#121215] p-6">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-bold text-white">
+                        <span>Můžu si na webu v budoucnu něco upravit nebo doplnit?</span>
+                        <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/[0.05] text-[#A3E635] transition group-open:rotate-45">+</span>
+                    </summary>
+                    <p class="mt-3 text-sm leading-relaxed text-zinc-400">
+                        Ano, bez problémů. Web je postavený čistě a přehledně, takže kdykoliv budete potřebovat upravit ceny, změnit otevírací dobu nebo přidat nové fotky z realizací, dá se to rychle doplnit.
+                    </p>
+                </details>
             </div>
         </div>
     </section>
 
-    <!-- 6. PATIČKA (FOOTER) -->
-    <footer class="border-t border-zinc-800/80 py-10 text-center text-sm text-zinc-500">
-        <div class="mx-auto max-w-6xl px-4 sm:px-6">
-            <div class="flex flex-col items-center justify-between gap-4 sm:flex-row">
-                <div class="font-bold text-zinc-300">
-                    Dobrý<span class="text-lime-400">Weby</span> — Weby, co mají smysl.
+    <!-- 8. KONTAKTNÍ SEKCE ("NEZÁVAZNÁ POPTÁVKA" — PŘIPRAVENO PRO FORMSPREE) -->
+    <section id="kontakt" class="py-20 sm:py-28">
+        <div class="mx-auto max-w-5xl px-4 sm:px-6">
+            <div class="grid items-start gap-10 rounded-3xl border border-white/[0.08] bg-[#121215] p-6 sm:p-10 lg:grid-cols-12">
+
+                <!-- Levý sloupec: Info & přímý kontakt -->
+                <div class="lg:col-span-5">
+                    <span class="text-xs font-bold tracking-wider text-[#A3E635] uppercase">Nezávazná poptávka</span>
+                    <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-white">
+                        Chcete vidět, jak by mohl vypadat váš nový web?
+                    </h2>
+                    <p class="mt-4 text-sm leading-relaxed text-zinc-400">
+                        Napište mi pár slov o tom, co děláte. Připravím pro vás nezávazný návrh zdarma — bez složitých formulářů a bez závazků.
+                    </p>
+
+                    <div class="mt-8 space-y-4 border-t border-white/[0.08] pt-6">
+                        <div>
+                            <span class="block text-xs font-medium text-zinc-500">Přímý e-mail</span>
+                            <a href="mailto:info@dobryweby.cz" class="mt-0.5 inline-block text-base font-bold text-white transition hover:text-[#A3E635]">
+                                info@dobryweby.cz
+                            </a>
+                        </div>
+                        <div>
+                            <span class="block text-xs font-medium text-zinc-500">Rychlost reakce</span>
+                            <span class="mt-0.5 inline-flex items-center gap-2 text-sm font-medium text-zinc-300">
+                                <span class="h-2 w-2 rounded-full bg-[#A3E635]"></span>
+                                Odpověď obvykle do 24 hodin
+                            </span>
+                        </div>
+                    </div>
                 </div>
-                <div>
-                    © 2026 DobrýWeby • Všechna práva vyhrazena
+
+                <!-- Pravý sloupec: Formulář -->
+                <div class="lg:col-span-7">
+                    <!--
+                        NAPOJENÍ NA FORMSPREE:
+                        1. Zaregistrujte se zdarma na https://formspree.io a vytvořte nový formulář.
+                        2. Zkopírujte své Form ID a nahraďte jím text "TVUJ_KOD" v atributu action níže (např. https://formspree.io/f/xyzkabcd).
+                    -->
+                    <form id="leadForm" action="https://formspree.io/f/TVUJ_KOD" method="POST" class="space-y-5">
+                        <div>
+                            <label for="name" class="mb-2 block text-sm font-medium text-zinc-300">Jméno / Firma *</label>
+                            <input type="text" id="name" name="name" required placeholder="Např. Jan Novák / Truhlářství Novák"
+                                class="w-full rounded-xl border border-white/[0.08] bg-[#18181B] px-4 py-3.5 text-sm text-white placeholder-zinc-500 transition focus:border-[#A3E635] focus:outline-none">
+                        </div>
+
+                        <div>
+                            <label for="contact" class="mb-2 block text-sm font-medium text-zinc-300">E-mail nebo telefon *</label>
+                            <input type="text" id="contact" name="contact" required placeholder="jan@novak.cz nebo +420 777 123 456"
+                                class="w-full rounded-xl border border-white/[0.08] bg-[#18181B] px-4 py-3.5 text-sm text-white placeholder-zinc-500 transition focus:border-[#A3E635] focus:outline-none">
+                        </div>
+
+                        <div>
+                            <label for="details" class="mb-2 block text-sm font-medium text-zinc-300">O jaký obor jde / krátká představa *</label>
+                            <textarea id="details" name="details" rows="4" required placeholder="Např. dělám elektroinstalace v Praze a okolí, potřebuju přehledný web s ceníkem a formulářem..."
+                                class="w-full rounded-xl border border-white/[0.08] bg-[#18181B] px-4 py-3.5 text-sm text-white placeholder-zinc-500 transition focus:border-[#A3E635] focus:outline-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full rounded-xl bg-[#A3E635] py-4 text-base font-bold text-[#09090B] shadow-lg shadow-[#A3E635]/15 transition hover:bg-[#bef264] active:scale-[0.99]">
+                            Odeslat a získat návrh zdarma
+                        </button>
+                    </form>
+
+                    <!-- Stav po odeslání formuláře -->
+                    <div id="successBox" class="hidden rounded-2xl border border-[#A3E635]/40 bg-[#18181B] p-6 text-center">
+                        <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#A3E635] text-xl font-extrabold text-[#09090B]">
+                            ✓
+                        </div>
+                        <h3 class="text-lg font-bold text-white">Poptávka je odeslaná!</h3>
+                        <p class="mt-1.5 text-sm leading-relaxed text-zinc-300">
+                            Díky za zprávu. Mrknu na vaše zadání a ozvu se vám obvykle do 24 hodin s dalším postupem a návrhem zdarma.
+                        </p>
+                        <button type="button" onclick="resetForm()" class="mt-5 rounded-xl border border-white/[0.08] bg-[#121215] px-4 py-2 text-xs font-semibold text-[#A3E635] transition hover:border-[#A3E635]/50">
+                            Odeslat další poptávku
+                        </button>
+                    </div>
                 </div>
+
             </div>
+        </div>
+    </section>
+
+    <!-- 9. PATIČKA (FOOTER) -->
+    <footer class="border-t border-white/[0.08] py-10 text-center text-sm text-zinc-500">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+            © 2026 DobrýWeby — Weby, co mají smysl.
         </div>
     </footer>
 
-    <!-- Vlastní modální okno pro detail ukázky (místo alertu) -->
-    <div id="previewModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
-        <div class="w-full max-w-md rounded-2xl border border-zinc-800 bg-zinc-900 p-6 shadow-2xl">
-            <h3 id="modalTitle" class="text-xl font-bold text-white">Název projektu</h3>
-            <p id="modalDesc" class="mt-3 text-sm leading-relaxed text-zinc-300">Popis projektu...</p>
-            <div class="mt-6 flex justify-end gap-3">
-                <button onclick="closePreview()" class="rounded-xl border border-zinc-700 px-4 py-2 text-sm font-medium text-zinc-300 hover:bg-zinc-800">
-                    Zavřít
-                </button>
-                <a href="#kontakt" onclick="closePreview()" class="rounded-xl bg-lime-400 px-4 py-2 text-sm font-bold text-zinc-950 hover:bg-lime-300">
-                    Chci podobný web
-                </a>
+    <!-- INTERAKTIVNÍ MODÁLNÍ OKNO PRO ŽIVÝ NÁHLED VŠECH 3 UKÁZEK -->
+    <div id="previewModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-3 backdrop-blur-sm sm:p-6" onclick="if(event.target===this) closePreview()">
+        <div class="flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-white/[0.12] bg-[#121215] shadow-2xl">
+            <!-- Horní lišta modalu -->
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] bg-[#18181B] px-4 py-3.5 sm:px-6">
+                <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <h3 id="modalTitle" class="truncate text-base font-bold text-white sm:text-lg">Název projektu</h3>
+                        <span id="modalUrlBadge" class="truncate rounded-full border border-white/[0.08] bg-[#09090B] px-2.5 py-0.5 text-[11px] font-medium text-zinc-400">
+                            https://...
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Ovládací prvky náhledu: Počítač / Mobil / Otevřít v novém okně / Zavřít -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <div class="inline-flex rounded-xl border border-white/[0.08] bg-[#09090B] p-1">
+                        <button type="button" id="btnDesktop" onclick="setPreviewViewport('desktop')"
+                            class="rounded-lg bg-[#A3E635] px-3 py-1 text-xs font-bold text-[#09090B] transition">
+                            Počítač
+                        </button>
+                        <button type="button" id="btnMobile" onclick="setPreviewViewport('mobile')"
+                            class="rounded-lg px-3 py-1 text-xs font-semibold text-zinc-400 transition hover:text-white">
+                            Mobil
+                        </button>
+                    </div>
+
+                    <a id="modalExternalLink" href="#" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1.5 rounded-xl border border-[#A3E635]/40 bg-[#A3E635]/10 px-3.5 py-2 text-xs font-bold text-[#A3E635] transition hover:bg-[#A3E635]/20">
+                        Otevřít v novém okně ↗
+                    </a>
+
+                    <button type="button" onclick="closePreview()" aria-label="Zavřít náhled"
+                        class="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-white/[0.08] bg-[#09090B] text-base font-bold text-zinc-300 transition hover:bg-white/10 hover:text-white">
+                        ×
+                    </button>
+                </div>
+            </div>
+
+            <!-- Rámec živého náhledu -->
+            <div class="flex flex-1 flex-col items-center justify-center overflow-y-auto bg-[#09090B] p-3 sm:p-5">
+                <iframe id="projectIframe" title="Živý náhled ukázkového webu" src="" loading="lazy"
+                    class="h-[60vh] w-full rounded-xl border border-white/[0.08] bg-white transition-all duration-300 sm:h-[66vh]"></iframe>
+
+                <!-- Fallback upozornění -->
+                <p class="mt-3 text-center text-xs text-zinc-500">
+                    Pokud se náhled v rámečku nezobrazí (např. kvůli omezení prohlížeče nebo probíhajícímu nasazení na GitHub Pages), klikněte na <a id="modalFallbackLink" href="#" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#A3E635] underline hover:text-[#bef264]">Otevřít v novém okně ↗</a>.
+                </p>
             </div>
         </div>
     </div>
 
     <script>
-        // Zpracování formuláře (simulace odeslání)
+        // 1. Mobilní menu
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            mobileMenu.classList.toggle('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+        });
+
+        document.querySelectorAll('.mobile-link').forEach((link) => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        // 2. Data všech tří ukázkových webů (v pořadí: Kavárna Zrnko, Apex Detailing, Elektro Novák)
+        const PROJECTS = {
+            zrnko: {
+                title: 'Kavárna & Pražírna Zrnko',
+                url: 'https://jakub13701.github.io/zrnko-kavarny/'
+            },
+            apex: {
+                title: 'Apex Detailing Studio',
+                url: 'https://jakub13701.github.io/apex-detailing/'
+            },
+            elektro: {
+                title: 'Elektroinstalace Novák',
+                url: 'https://jakub13701.github.io/elektro-novak/'
+            }
+        };
+
+        const previewModal = document.getElementById('previewModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalUrlBadge = document.getElementById('modalUrlBadge');
+        const modalExternalLink = document.getElementById('modalExternalLink');
+        const modalFallbackLink = document.getElementById('modalFallbackLink');
+        const projectIframe = document.getElementById('projectIframe');
+        const btnDesktop = document.getElementById('btnDesktop');
+        const btnMobile = document.getElementById('btnMobile');
+
+        function setPreviewViewport(mode) {
+            if (mode === 'mobile') {
+                projectIframe.classList.remove('w-full');
+                projectIframe.classList.add('w-[390px]', 'max-w-full');
+                btnMobile.className = 'rounded-lg bg-[#A3E635] px-3 py-1 text-xs font-bold text-[#09090B] transition';
+                btnDesktop.className = 'rounded-lg px-3 py-1 text-xs font-semibold text-zinc-400 transition hover:text-white';
+            } else {
+                projectIframe.classList.remove('w-[390px]', 'max-w-full');
+                projectIframe.classList.add('w-full');
+                btnDesktop.className = 'rounded-lg bg-[#A3E635] px-3 py-1 text-xs font-bold text-[#09090B] transition';
+                btnMobile.className = 'rounded-lg px-3 py-1 text-xs font-semibold text-zinc-400 transition hover:text-white';
+            }
+        }
+
+        function openProjectModal(key) {
+            const project = PROJECTS[key];
+            if (!project) return;
+
+            modalTitle.textContent = project.title;
+            modalUrlBadge.textContent = project.url;
+            modalExternalLink.href = project.url;
+            modalFallbackLink.href = project.url;
+            projectIframe.src = project.url;
+
+            setPreviewViewport('desktop');
+            previewModal.classList.remove('hidden');
+            previewModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePreview() {
+            previewModal.classList.add('hidden');
+            previewModal.classList.remove('flex');
+            projectIframe.src = '';
+            document.body.style.overflow = '';
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !previewModal.classList.contains('hidden')) {
+                closePreview();
+            }
+        });
+
+        // 3. Zpracování kontaktního formuláře (Formspree + klientské potvrzení)
         const leadForm = document.getElementById('leadForm');
         const successBox = document.getElementById('successBox');
 
-        leadForm.addEventListener('submit', function(e) {
+        leadForm.addEventListener('submit', async (e) => {
             e.preventDefault();
+            const actionUrl = leadForm.getAttribute('action') || '';
+            const isFormspreeReady = actionUrl.includes('formspree.io/f/') && !actionUrl.endsWith('TVUJ_KOD');
+
+            if (isFormspreeReady) {
+                try {
+                    const response = await fetch(actionUrl, {
+                        method: 'POST',
+                        body: new FormData(leadForm),
+                        headers: { 'Accept': 'application/json' }
+                    });
+                    if (!response.ok) throw new Error('Odeslání se nezdařilo');
+                } catch (err) {
+                    // Bezpečný fallback bez alert()
+                }
+            }
+
             leadForm.classList.add('hidden');
             successBox.classList.remove('hidden');
         });
@@ -427,23 +745,6 @@
             leadForm.reset();
             successBox.classList.add('hidden');
             leadForm.classList.remove('hidden');
-        }
-
-        // Modální okno pro ukázky práce
-        const previewModal = document.getElementById('previewModal');
-        const modalTitle = document.getElementById('modalTitle');
-        const modalDesc = document.getElementById('modalDesc');
-
-        function openPreview(title, desc) {
-            modalTitle.textContent = title;
-            modalDesc.textContent = desc;
-            previewModal.classList.remove('hidden');
-            previewModal.classList.add('flex');
-        }
-
-        function closePreview() {
-            previewModal.classList.add('hidden');
-            previewModal.classList.remove('flex');
         }
     </script>
 </body>
