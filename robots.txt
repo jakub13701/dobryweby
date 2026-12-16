@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dobryweby.cz/sitemap.xml
